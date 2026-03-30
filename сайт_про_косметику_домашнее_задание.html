@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Мир косметики</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff0f5;
+      color: #333;
+    }
+    header {
+      background: #ff69b4;
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+    nav {
+      background: #ffc0cb;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+    section {
+      padding: 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    footer {
+      background: #ff69b4;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Мир косметики</h1>
+  
+</header>
+
+<nav>
+  <a href="#about">О косметике</a>
+  <a href="#types">Виды</a>
+  <a href="#tips">Советы</a>
+</nav>
+
+<section id="about">
+  <h2>Что такое косметика?</h2>
+  <p>Косметика — это средства, используемые для ухода за кожей, волосами и внешним видом. Она помогает подчеркнуть красоту и сохранить здоровье кожи.</p>
+</section>
+
+<section id="types">
+  <h2>Виды косметики</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad" alt="Уходовая косметика">
+      <h3>Уходовая</h3>
+      <p>Кремы, маски, сыворотки для ухода за кожей.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796" alt="Декоративная косметика">
+      <h3>Декоративная</h3>
+      <p>Тушь, помада, тональный крем для макияжа.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348" alt="Парфюмерия">
+      <h3>Парфюмерия</h3>
+      <p>Духи и ароматы для создания образа.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tips">
+  <h2>Полезные советы</h2>
+  <ul>
+    <li>Выбирайте косметику по типу кожи.</li>
+    <li>Всегда смывайте макияж перед сном.</li>
+    <li>Проверяйте срок годности продуктов.</li>
+    <li>Используйте солнцезащитные средства.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Сделано учеником | 2026</p>
+</footer>
+
+<!-- Диаграмма спроса -->
+<div class="chart-box">
+  <h3>Спрос на косметику</h3>
+  <canvas id="chart" width="300" height="200"></canvas>
+</div>
+
+<script>
+const canvas = document.getElementById('chart');
+const ctx = canvas.getContext('2d');
+
+const data = [50, 70, 90, 120, 150];
+const labels = ['2019','2020','2021','2022','2023'];
+let step = 0;
+
+function drawChart() {
+  ctx.clearRect(0,0,300,200);
+
+  // оси
+  ctx.beginPath();
+  ctx.moveTo(30,10);
+  ctx.lineTo(30,170);
+  ctx.lineTo(280,170);
+  ctx.stroke();
+
+  // столбцы
+  data.forEach((val, i) => {
+    const x = 50 + i*40;
+    const height = val;
+    ctx.fillStyle = '#ff69b4';
+    ctx.fillRect(x, 170 - height, 20, height);
+
+    ctx.fillStyle = '#000';
+    ctx.fillText(labels[i], x, 185);
+  });
+
+  // стрелка
+  if(step < data.length) {
+    const x = 60 + step*40;
+    const y = 170 - data[step] - 10;
+
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x+10, y-10);
+    ctx.lineTo(x+20, y);
+    ctx.fillStyle = 'red';
+    ctx.fill();
+
+    step++;
+  }
+}
+
+setInterval(drawChart, 800);
+</script>
+
+<style>
+.chart-box {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: white;
+  padding: 10px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  text-align: center;
+}
+</style>
+
+</body>
+</html>
